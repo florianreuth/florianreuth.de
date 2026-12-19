@@ -24,8 +24,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description}>
     <meta name="author" content={profile.name}>
-    <meta name="theme-color" content="#f8f8fb" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#10111c" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#151413" media="(prefers-color-scheme: dark)">
     <link rel="canonical" href={canonical}>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="sitemap" href="/sitemap-index.xml">
@@ -51,26 +51,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     }
 
     :root {
-        --bg: #f8f8fb;
-        --ink: #1a1b2e;
-        --muted: #5f6178;
-        --rule: #e3e3ec;
-        --accent: #a3307f;
-        --neon: #2a8fd6;
-        --amber: #e8743b;
+        --bg: #f6f4f0;
+        --ink: #1e1c1a;
+        --muted: #67625c;
+        --rule: #e4e0d9;
+        --accent: #8c4a2b;
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
         color-scheme: light dark;
     }
 
     @media (prefers-color-scheme: dark) {
         :root {
-            --bg: #10111c;
-            --ink: #eef0f8;
-            --muted: #a3a6bd;
-            --rule: #262839;
-            --accent: #e77fc8;
-            --neon: #4cc3f0;
-            --amber: #f29256;
+            --bg: #151413;
+            --ink: #efebe5;
+            --muted: #a9a29a;
+            --rule: #2c2926;
+            --accent: #dba07c;
         }
     }
 
