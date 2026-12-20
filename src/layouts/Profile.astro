@@ -1,7 +1,8 @@
 ---
+import { Image } from "astro:assets";
 import Base from "./Base.astro";
 import Footer from "../components/Footer.astro";
-import Topbar from "../components/Topbar.astro";
+import avatar from "../assets/avatar.webp";
 import { profile } from "../data/profile";
 
 interface Props {
@@ -17,11 +18,14 @@ const { title, lead } = Astro.props;
     description={`${profile.name} — ${profile.tagline}`}
 >
     <div class="page">
-        <Topbar/>
-
         <main>
-            <h1 class:list={{ hero: !title }}>{title ?? profile.name}</h1>
-            {lead && <p class="lead">{lead}</p>}
+            <div class="heading">
+                {!title && <Image class="avatar" src={avatar} alt={profile.name} width={240} height={240} loading="eager"/>}
+                <div>
+                    <h1 class:list={{ hero: !title }}>{title ?? profile.name}</h1>
+                    {lead && <p class="lead">{lead}</p>}
+                </div>
+            </div>
             <div class="content">
                 <slot/>
             </div>
@@ -35,11 +39,22 @@ const { title, lead } = Astro.props;
     .page {
         width: 100%;
         max-width: 34rem;
-        margin: 0 auto;
+        margin: auto;
     }
 
-    main {
-        margin-top: 56px;
+    .heading {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px 24px;
+    }
+
+    .avatar {
+        display: block;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 1px solid var(--rule);
     }
 
     h1 {
